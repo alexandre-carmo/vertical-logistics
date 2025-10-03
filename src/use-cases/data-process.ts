@@ -1,0 +1,23 @@
+import { Injectable } from '@nestjs/common';
+import { DataParseUseCase } from './data-parse';
+import { DataNormalizeUseCase } from './data-normalize';
+import { DataStoreUseCase } from './data-store';
+
+@Injectable()
+export class DataProcessUseCase {
+  constructor(
+    private dataParseUseCase: DataParseUseCase,
+    private dataStoreUseCase: DataStoreUseCase,
+    private dataNormalizeUseCase: DataNormalizeUseCase,
+  ) {}
+
+  public async execute(file: Express.Multer.File) {
+    const fileContent = file.buffer.toString('utf-8');
+    const data = fileContent.split('\n');
+
+    const parsedData = this.dataParseUseCase.execute(data);
+    const normalizedData = this.dataNormalizeUseCase.execute(parsedData);
+
+    await this.dataStoreUseCase.execute(normalizedData);
+  }
+}

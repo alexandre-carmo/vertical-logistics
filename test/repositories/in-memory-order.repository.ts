@@ -9,11 +9,4 @@ export class InMemoryOrderRepository implements OrderRepository {
 
     return Promise.resolve({ id: order.externalOrderId.toString() });
   }
-
-  async findByOrderId(externalOrderId: number): Promise<CreateOrderDto | null> {
-    return Promise.resolve(
-      this.orders.find((order) => order.externalOrderId === externalOrderId) ||
-        null,
-    );
-  }
 }
