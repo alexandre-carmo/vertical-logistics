@@ -1,13 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { DataNormalized } from './data-normalize';
 import { UserRepository } from '../repositories/user.repository';
-import { OrderRepository } from '../repositories/order.repository';
+import { CreateUserWithOrdersUseCase } from './create-user-with-orders';
+import { UpdateUserWithOrdersUseCase } from './update-user-with-orders';
 
 @Injectable()
 export class StoreNormalizedDataUseCase {
   constructor(
     private userRepository: UserRepository,
-    private orderRepository: OrderRepository,
+    private createUserWithOrdersUseCase: CreateUserWithOrdersUseCase,
+    private updateUserWithOrdersUseCase: UpdateUserWithOrdersUseCase,
   ) {}
 
   public async execute(data: DataNormalized[]) {
@@ -17,21 +19,11 @@ export class StoreNormalizedDataUseCase {
       );
 
       if (!user) {
-        const user = await this.userRepository.create({
-          externalUserId: item.externalUserId,
-          name: item.name,
-        });
-
-        await Promise.all(
-          item.orders.map((order) =>
-            this.orderRepository.create({
-              userId: user.id,
-              date: order.date,
-              externalOrderId: order.externalOrderId,
-            }),
-          ),
-        );
+        await this.createUserWithOrdersUseCase.execute(item);
+        continue;
       }
+
+      await this.updateUserWithOrdersUseCase.execute(user, item);
     }
   }
 }
