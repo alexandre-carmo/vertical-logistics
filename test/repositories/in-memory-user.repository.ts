@@ -5,14 +5,14 @@ import { UserRepository } from '@/repositories/user.repository';
 export class InMemoryUserRepository implements UserRepository {
   public users: UserDetailsDto[] = [];
 
-  async create(user: CreateUserDto): Promise<void> {
+  async create(user: CreateUserDto): Promise<{ id: string }> {
     this.users.push({
       externalUserId: user.externalUserId,
       name: user.name,
       orders: [],
     });
 
-    return Promise.resolve();
+    return Promise.resolve({ id: user.externalUserId.toString() });
   }
 
   async findUserDetails(
