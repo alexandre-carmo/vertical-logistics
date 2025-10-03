@@ -77,4 +77,65 @@ describe('StoreNormalizedData', () => {
     expect(orders?.externalOrderId).toBe(1);
     expect(orders?.date).toEqual(new Date('2021-01-01'));
   });
+
+  it('should update existing user with new orders', async () => {
+    const initialData: DataNormalized[] = [
+      {
+        externalUserId: 1,
+        name: 'Palmer Prosacco',
+        orders: [
+          {
+            externalOrderId: 1,
+            date: new Date('2021-01-01'),
+            products: [
+              {
+                externalProductId: 1,
+                value: 100,
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    await sut.execute(initialData);
+
+    const updateData: DataNormalized[] = [
+      {
+        externalUserId: 1,
+        name: 'Palmer Prosacco',
+        orders: [
+          {
+            externalOrderId: 2,
+            date: new Date('2021-01-02'),
+            products: [
+              {
+                externalProductId: 3,
+                value: 300,
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    await sut.execute(updateData);
+
+    const user = userRepository.users.find((user) => user.externalUserId === 1);
+    expect(user).toBeDefined();
+    expect(user?.name).toBe('Palmer Prosacco');
+
+    expect(orderRepository.orders).toHaveLength(2);
+
+    const order1 = orderRepository.orders.find(
+      (order) => order.externalOrderId === 1,
+    );
+    const order2 = orderRepository.orders.find(
+      (order) => order.externalOrderId === 2,
+    );
+
+    expect(order1).toBeDefined();
+    expect(order2).toBeDefined();
+    expect(order2?.date).toEqual(new Date('2021-01-02'));
+  });
 });
