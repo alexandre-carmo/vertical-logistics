@@ -1,4 +1,4 @@
-import { UserRepository, OrderFilters } from '@/repositories/user.repository';
+import { UserRepository, OrderFilters } from '../repositories/user.repository';
 import { Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 
