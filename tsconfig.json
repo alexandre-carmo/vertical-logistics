@@ -29,6 +29,6 @@
       "vitest/globals",
     ],
   },
-  "include": ["src/**/*", "test/setup-e2e.ts", "vitest.config.ts", "vitest.config.e2e.ts"],
+  "include": ["src/**/*", "test/**/*", "vitest.config.ts", "vitest.config.e2e.ts"],
   "exclude": ["node_modules", "dist"]
 }

@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { PrismaService } from './prisma/prisma.service';
-import { OrderRepository } from '@/repositories/order.repository';
-import { ProductRepository } from '@/repositories/product.repository';
-import { UserRepository } from '@/repositories/user.repository';
+import { OrderRepository } from '../repositories/order.repository';
+import { ProductRepository } from '../repositories/product.repository';
+import { UserRepository } from '../repositories/user.repository';
 import { PrismaOrderRepository } from './repositories/order.repository';
 import { PrismaProductRepository } from './repositories/product.repository';
 import { PrismaUserRepository } from './repositories/user.repository';

@@ -33,7 +33,7 @@ export class DataParseUseCase {
       const valueDateMatch = line.match(/(\d+\.\d+)(\d{8})$/);
 
       if (!valueDateMatch) {
-        throw new Error('Invalid line format: missing value or date');
+        throw new Error(`Value date not match or not found in line: ${line}`);
       }
 
       // define value is in cents

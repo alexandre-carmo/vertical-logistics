@@ -20,6 +20,11 @@ export class DataProcessUseCase {
     }
 
     const parsedData = this.dataParseUseCase.execute(data);
+
+    if (parsedData.length === 0) {
+      throw new Error('No parsed data found in file');
+    }
+
     const normalizedData = this.dataNormalizeUseCase.execute(parsedData);
 
     await this.dataStoreUseCase.execute(normalizedData);
