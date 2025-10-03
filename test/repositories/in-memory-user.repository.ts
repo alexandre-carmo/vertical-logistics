@@ -7,7 +7,7 @@ export class InMemoryUserRepository implements UserRepository {
 
   async create(user: CreateUserDto): Promise<void> {
     this.users.push({
-      userId: user.userId,
+      externalUserId: user.externalUserId,
       name: user.name,
       orders: [],
     });
@@ -15,9 +15,11 @@ export class InMemoryUserRepository implements UserRepository {
     return Promise.resolve();
   }
 
-  async findUserDetails(userId: number): Promise<UserDetailsDto | null> {
+  async findUserDetails(
+    externalUserId: number,
+  ): Promise<UserDetailsDto | null> {
     return Promise.resolve(
-      this.users.find((user) => user.userId === userId) || null,
+      this.users.find((user) => user.externalUserId === externalUserId) || null,
     );
   }
 }

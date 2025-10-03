@@ -15,19 +15,19 @@ describe('StoreNormalizedData', () => {
   it('should store the data', async () => {
     const data: DataNormalized[] = [
       {
-        userId: 1,
+        externalUserId: 1,
         name: 'Palmer Prosacco',
         orders: [
           {
-            orderId: 1,
+            externalOrderId: 1,
             date: new Date('2021-01-01'),
             products: [
               {
-                productId: 1,
+                externalProductId: 1,
                 value: 100,
               },
               {
-                productId: 2,
+                externalProductId: 2,
                 value: 200,
               },
             ],
@@ -38,9 +38,11 @@ describe('StoreNormalizedData', () => {
 
     await sut.execute(data);
 
-    const users = userRepository.users.find((user) => user.userId === 1);
+    const users = userRepository.users.find(
+      (user) => user.externalUserId === 1,
+    );
     expect(users).toBeDefined();
-    expect(users?.userId).toBe(1);
+    expect(users?.externalUserId).toBe(1);
     expect(users?.name).toBe('Palmer Prosacco');
   });
 });

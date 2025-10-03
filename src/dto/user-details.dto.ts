@@ -1,11 +1,11 @@
 export interface UserDetailsDto {
-  userId: number;
+  externalUserId: number;
   name: string;
   orders: {
-    orderId: number;
+    externalOrderId: number;
     date: Date;
     products: {
-      productId: number;
+      externalProductId: number;
       value: number;
     }[];
   }[];

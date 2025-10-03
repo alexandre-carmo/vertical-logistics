@@ -2,13 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { RawDataLine } from './data-parse';
 
 export interface DataNormalized {
-  userId: number;
+  externalUserId: number;
   name: string;
   orders: {
-    orderId: number;
+    externalOrderId: number;
     date: Date;
     products: {
-      productId: number;
+      externalProductId: number;
       value: number;
     }[];
   }[];
@@ -17,36 +17,34 @@ export interface DataNormalized {
 @Injectable()
 export class DataNormalizeUseCase {
   public execute(data: RawDataLine[]): DataNormalized[] {
-    const users = new Map<string, DataNormalized>();
+    const users = new Map<number, DataNormalized>();
 
     for (const line of data) {
-      if (!users.has(line.userId)) {
-        users.set(line.userId, {
-          userId: Number(line.userId),
+      if (!users.has(line.externalUserId)) {
+        users.set(line.externalUserId, {
+          externalUserId: line.externalUserId,
           name: line.name,
           orders: [],
         });
       }
 
-      const user = users.get(line.userId);
+      const user = users.get(line.externalUserId);
 
       if (!user) {
         throw new Error('User not found');
       }
 
       const order = user.orders.find(
-        (order) => order.orderId === Number(line.orderId),
+        (order) => order.externalOrderId === line.externalOrderId,
       );
 
       if (!order) {
-        const date = line.date.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
-
         user.orders.push({
-          orderId: Number(line.orderId),
-          date: new Date(date),
+          externalOrderId: line.externalOrderId,
+          date: line.date,
           products: [
             {
-              productId: Number(line.productId),
+              externalProductId: line.externalProductId,
               value: line.value,
             },
           ],
@@ -56,17 +54,17 @@ export class DataNormalizeUseCase {
       }
 
       const product = order.products.find(
-        (product) => product.productId === Number(line.productId),
+        (product) => product.externalProductId === line.externalProductId,
       );
 
       if (!product) {
         order.products.push({
-          productId: Number(line.productId),
+          externalProductId: line.externalProductId,
           value: line.value,
         });
       }
 
-      users.set(line.userId, user);
+      users.set(line.externalUserId, user);
     }
 
     return Array.from(users.values());

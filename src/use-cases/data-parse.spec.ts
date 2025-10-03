@@ -19,15 +19,15 @@ describe('DataParse', () => {
     expect(result).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          userId: '0000000070',
+          externalUserId: 70,
           name: 'Palmer Prosacco',
         }),
         expect.objectContaining({
-          userId: '0000000075',
+          externalUserId: 75,
           name: 'Bobbie Batz',
         }),
         expect.objectContaining({
-          userId: '0000000049',
+          externalUserId: 49,
           name: 'Ken Wintheiser',
         }),
       ]),

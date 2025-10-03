@@ -1,4 +1,4 @@
 export interface CreateUserDto {
-  userId: number;
+  externalUserId: number;
   name: string;
 }

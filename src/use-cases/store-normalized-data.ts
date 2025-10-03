@@ -8,11 +8,13 @@ export class StoreNormalizedDataUseCase {
 
   public async execute(data: DataNormalized[]) {
     for (const item of data) {
-      const user = await this.userRepository.findUserDetails(item.userId);
+      const user = await this.userRepository.findUserDetails(
+        item.externalUserId,
+      );
 
       if (!user) {
         await this.userRepository.create({
-          userId: item.userId,
+          externalUserId: item.externalUserId,
           name: item.name,
         });
       }

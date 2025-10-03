@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 
 export interface RawDataLine {
-  userId: string;
+  externalUserId: number;
+  externalOrderId: number;
+  externalProductId: number;
   name: string;
-  orderId: string;
-  productId: string;
   value: number;
-  date: string;
+  date: Date;
 }
 
 @Injectable()
@@ -17,17 +17,17 @@ export class DataParseUseCase {
     for (const line of data) {
       if (!line || line.trim().length === 0) continue;
 
-      const userId = line.substring(0, 10).trim();
+      const externalUserId = line.substring(0, 10).trim();
 
       const digitSequences = line.match(/\d{10}/g);
 
       if (!digitSequences || digitSequences.length < 3) continue;
 
-      const orderId = digitSequences[1];
-      const productId = digitSequences[2];
+      const externalOrderId = digitSequences[1];
+      const externalProductId = digitSequences[2];
 
       const nameStart = 10;
-      const nameEnd = line.indexOf(orderId);
+      const nameEnd = line.indexOf(externalOrderId);
       const name = line.substring(nameStart, nameEnd).trim();
 
       const valueDateMatch = line.match(/(\d+\.\d+)(\d{8})$/);
@@ -38,15 +38,18 @@ export class DataParseUseCase {
 
       // define value is in cents
       const value = Number(valueDateMatch[1]) * 100;
-      const date = valueDateMatch[2];
+      const date = valueDateMatch[2].replace(
+        /(\d{4})(\d{2})(\d{2})/,
+        '$1-$2-$3',
+      );
 
       parsedData.push({
-        userId,
+        externalUserId: Number(externalUserId),
+        externalOrderId: Number(externalOrderId),
+        externalProductId: Number(externalProductId),
         name,
-        orderId,
-        productId,
         value,
-        date,
+        date: new Date(date),
       });
     }
 

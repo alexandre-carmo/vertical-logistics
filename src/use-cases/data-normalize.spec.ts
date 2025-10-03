@@ -24,21 +24,21 @@ describe('DataNormalize', () => {
     expect(result).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          userId: 70,
+          externalUserId: 70,
           name: 'Palmer Prosacco',
         }),
         expect.objectContaining({
-          userId: 75,
+          externalUserId: 75,
           name: 'Bobbie Batz',
         }),
         expect.objectContaining({
-          userId: 49,
+          externalUserId: 49,
           name: 'Ken Wintheiser',
         }),
       ]),
     );
 
-    const user = result.find((user) => user.userId === 70);
+    const user = result.find((user) => user.externalUserId === 70);
     expect(user).toBeDefined();
     expect(user?.orders).toHaveLength(1);
   });
