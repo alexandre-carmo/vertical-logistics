@@ -2,7 +2,7 @@ import { DataParseUseCase } from './data-parse';
 
 let sut: DataParseUseCase;
 
-describe('DataParserUtil', () => {
+describe('DataParse', () => {
   beforeEach(() => {
     sut = new DataParseUseCase();
   });
