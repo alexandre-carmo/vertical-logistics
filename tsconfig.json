@@ -25,6 +25,9 @@
       "@/*": ["src/*"]
     },
     "types": [
-      "vitest/globals"    ]
-  }
+      "multer",
+      "vitest/globals",
+    ],
+  },
+  "exclude": ["node_modules", "dist", "test"]
 }
