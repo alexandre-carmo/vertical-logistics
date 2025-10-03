@@ -96,6 +96,9 @@ export class PrismaUserRepository implements UserRepository {
           include: {
             products: true,
           },
+          orderBy: {
+            date: 'asc',
+          },
         },
       },
       skip: (page - 1) * 25,
