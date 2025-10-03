@@ -1,4 +1,17 @@
 services:
+  app:
+    build:
+      context: .
+      dockerfile: DockerFile
+    container_name: vertical-logistics-app
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://postgres:docker@postgres:5432/vertical-logistics
+
   postgres:
     container_name: vertical-logistics
     image: postgres

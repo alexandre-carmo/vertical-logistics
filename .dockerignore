@@ -1,0 +1,16 @@
+dist
+node_modules
+coverage
+.git
+.gitignore
+.dockerignore
+.env*
+.eslintignore
+.eslintrc*
+.prettierrc*
+*.md
+docs
+test
+vitest.config.*
+nest-cli.json
+data
