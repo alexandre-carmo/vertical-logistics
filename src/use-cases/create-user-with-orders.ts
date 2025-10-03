@@ -19,20 +19,26 @@ export class CreateUserWithOrdersUseCase {
       name: item.name,
     });
 
-    for (const order of item.orders) {
+    const orderCreationPromises = item.orders.map(async (order) => {
       const orderCreated = await this.orderRepository.create({
         userId: user.id,
         date: order.date,
         externalOrderId: order.externalOrderId,
       });
 
-      for (const product of order.products) {
-        await this.productRepository.create({
+      const productPromises = order.products.map((product) =>
+        this.productRepository.create({
           orderId: orderCreated.id,
           externalProductId: product.externalProductId,
           value: product.value,
-        });
-      }
-    }
+        }),
+      );
+
+      await Promise.all(productPromises);
+
+      return orderCreated;
+    });
+
+    await Promise.all(orderCreationPromises);
   }
 }

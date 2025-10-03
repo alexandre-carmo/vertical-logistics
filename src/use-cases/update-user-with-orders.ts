@@ -13,7 +13,7 @@ export class UpdateUserWithOrdersUseCase {
   ) {}
 
   public async execute(user: UserDetailsDto, item: DataNormalized) {
-    for (const order of item.orders) {
+    const orderPromises = item.orders.map(async (order) => {
       const orderExists = user.orders.find(
         (orderUser) => orderUser.externalOrderId === order.externalOrderId,
       );
@@ -25,31 +25,38 @@ export class UpdateUserWithOrdersUseCase {
           externalOrderId: order.externalOrderId,
         });
 
-        for (const product of order.products) {
-          await this.productRepository.create({
+        const newProductPromises = order.products.map((product) =>
+          this.productRepository.create({
             orderId: orderCreated.id,
             externalProductId: product.externalProductId,
             value: product.value,
-          });
-        }
-
-        continue;
-      }
-
-      for (const product of order.products) {
-        const productExists = orderExists?.products.find(
-          (productUser) =>
-            productUser.externalProductId === product.externalProductId,
+          }),
         );
 
-        if (!productExists) {
-          await this.productRepository.create({
+        await Promise.all(newProductPromises);
+
+        return;
+      }
+
+      const productCreationPromises = order.products
+        .filter(
+          (product) =>
+            !orderExists.products.some(
+              (productUser) =>
+                productUser.externalProductId === product.externalProductId,
+            ),
+        )
+        .map((product) =>
+          this.productRepository.create({
             orderId: orderExists.id,
             externalProductId: product.externalProductId,
             value: product.value,
-          });
-        }
-      }
-    }
+          }),
+        );
+
+      await Promise.all(productCreationPromises);
+    });
+
+    await Promise.all(orderPromises);
   }
 }
