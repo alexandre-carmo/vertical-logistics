@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { UserRepository } from '@/repositories/user.repository';
+import { UserRepository, OrderFilters } from '@/repositories/user.repository';
 import { CreateUserDto } from '@/dto/create-user.dto';
 import { UserDetailsDto } from '@/dto/user-details.dto';
 import { PrismaService } from '../prisma/prisma.service';
@@ -54,10 +54,45 @@ export class PrismaUserRepository implements UserRepository {
     };
   }
 
-  async findAllUsersWithOrders(page: number): Promise<UserDetailsDto[]> {
+  async findAllUsersWithOrders(
+    page: number,
+    filters: OrderFilters,
+  ): Promise<UserDetailsDto[]> {
+    const orderWhere: Record<string, any> = {};
+    const userWhere: Record<string, any> = {};
+    const dateFilter: Record<string, any> = {};
+
+    if ('orderId' in filters) {
+      orderWhere.externalOrderId = filters.orderId;
+    }
+
+    if ('startDate' in filters || 'endDate' in filters) {
+      if ('startDate' in filters) {
+        dateFilter.gte = filters.startDate;
+      }
+
+      if ('endDate' in filters) {
+        dateFilter.lte = filters.endDate;
+      }
+
+      orderWhere.date = dateFilter;
+    }
+
+    if (
+      'orderId' in filters ||
+      'startDate' in filters ||
+      'endDate' in filters
+    ) {
+      userWhere.orders = {
+        some: orderWhere,
+      };
+    }
+
     const users = await this.prisma.user.findMany({
+      where: userWhere,
       include: {
         orders: {
+          where: orderWhere,
           include: {
             products: true,
           },

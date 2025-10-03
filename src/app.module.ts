@@ -7,12 +7,12 @@ import { DataStoreUseCase } from './use-cases/data-store';
 import { DataNormalizeUseCase } from './use-cases/data-normalize';
 import { CreateUserWithOrdersUseCase } from './use-cases/create-user-with-orders';
 import { UpdateUserWithOrdersUseCase } from './use-cases/update-user-with-orders';
-import { OrderController } from './controllers/order.controller';
+import { UserController } from './controllers/user.controller';
 import { FetchOrdersByUsersUseCase } from './use-cases/fetch-orders-by-users';
 
 @Module({
   imports: [DatabaseModule],
-  controllers: [DataController, OrderController],
+  controllers: [DataController, UserController],
   providers: [
     DataParseUseCase,
     DataStoreUseCase,

@@ -1,4 +1,4 @@
-import { UserRepository } from '@/repositories/user.repository';
+import { UserRepository, OrderFilters } from '@/repositories/user.repository';
 import { Injectable } from '@nestjs/common';
 import dayjs from 'dayjs';
 
@@ -6,8 +6,11 @@ import dayjs from 'dayjs';
 export class FetchOrdersByUsersUseCase {
   constructor(private userRepository: UserRepository) {}
 
-  public async execute(page: number = 1) {
-    const users = await this.userRepository.findAllUsersWithOrders(page);
+  public async execute(page: number = 1, filters?: OrderFilters) {
+    const users = await this.userRepository.findAllUsersWithOrders(
+      page,
+      filters,
+    );
 
     return users.map((user) => ({
       user_id: user.externalUserId,
