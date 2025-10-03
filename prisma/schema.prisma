@@ -1,9 +1,40 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String  @id @default(uuid())
+  name           String
+  externalUserId Int
+  orders         Order[]
+
+  @@map("users")
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  date            DateTime
+  externalOrderId Int
+  userId          String
+
+  user     User      @relation(fields: [userId], references: [id])
+  products Product[]
+
+  @@map("orders")
+}
+
+model Product {
+  id                String @id @default(uuid())
+  value             Int
+  externalProductId Int
+  orderId           String
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@map("products")
 }
