@@ -31,7 +31,7 @@ export class DataNormalizeUseCase {
       const user = users.get(line.externalUserId);
 
       if (!user) {
-        throw new Error('User not found');
+        throw new Error(`User not found in line: ${line.externalUserId}`);
       }
 
       const order = user.orders.find(

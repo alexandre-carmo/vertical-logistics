@@ -15,6 +15,10 @@ export class DataProcessUseCase {
     const fileContent = file.buffer.toString('utf-8');
     const data = fileContent.split('\n');
 
+    if (data.length === 0) {
+      throw new Error('No data found in file');
+    }
+
     const parsedData = this.dataParseUseCase.execute(data);
     const normalizedData = this.dataNormalizeUseCase.execute(parsedData);
 
