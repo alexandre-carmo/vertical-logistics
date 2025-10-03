@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { OrderRepository } from '@/repositories/order.repository';
-import { ProductRepository } from '@/repositories/product.repository';
 import { DataNormalized } from './data-normalize';
-import { UserDetailsDto } from '@/dto/user-details.dto';
+
+import { OrderRepository } from '../repositories/order.repository';
+import { ProductRepository } from '../repositories/product.repository';
+import { UserDetailsDto } from '../dto/user-details.dto';
 
 @Injectable()
 export class UpdateUserWithOrdersUseCase {

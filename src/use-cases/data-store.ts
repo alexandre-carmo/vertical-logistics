@@ -5,7 +5,7 @@ import { CreateUserWithOrdersUseCase } from './create-user-with-orders';
 import { UpdateUserWithOrdersUseCase } from './update-user-with-orders';
 
 @Injectable()
-export class StoreNormalizedDataUseCase {
+export class DataStoreUseCase {
   constructor(
     private userRepository: UserRepository,
     private createUserWithOrdersUseCase: CreateUserWithOrdersUseCase,

@@ -1,4 +1,4 @@
-import { StoreNormalizedDataUseCase } from './store-normalized-data';
+import { DataStoreUseCase } from './data-store';
 import { DataNormalized } from './data-normalize';
 
 import { InMemoryUserRepository } from 'test/repositories/in-memory-user.repository';
@@ -7,7 +7,7 @@ import { CreateUserWithOrdersUseCase } from './create-user-with-orders';
 import { UpdateUserWithOrdersUseCase } from './update-user-with-orders';
 import { InMemoryProductRepository } from 'test/repositories/in-memory-product.repository';
 
-let sut: StoreNormalizedDataUseCase;
+let sut: DataStoreUseCase;
 let userRepository: InMemoryUserRepository;
 let orderRepository: InMemoryOrderRepository;
 let productRepository: InMemoryProductRepository;
@@ -30,7 +30,7 @@ describe('StoreNormalizedData', () => {
       productRepository,
     );
 
-    sut = new StoreNormalizedDataUseCase(
+    sut = new DataStoreUseCase(
       userRepository,
       createUserWithOrdersUseCase,
       updateUserWithOrdersUseCase,

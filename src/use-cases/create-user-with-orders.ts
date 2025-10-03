@@ -1,8 +1,9 @@
-import { UserRepository } from '@/repositories/user.repository';
 import { Injectable } from '@nestjs/common';
 import { DataNormalized } from './data-normalize';
-import { ProductRepository } from '@/repositories/product.repository';
-import { OrderRepository } from '@/repositories/order.repository';
+
+import { UserRepository } from '../repositories/user.repository';
+import { ProductRepository } from '../repositories/product.repository';
+import { OrderRepository } from '../repositories/order.repository';
 
 @Injectable()
 export class CreateUserWithOrdersUseCase {
