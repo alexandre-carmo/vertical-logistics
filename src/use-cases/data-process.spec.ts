@@ -73,4 +73,14 @@ describe('DataProcess', () => {
       ]),
     );
   });
+
+  it('should throw error for empty file', async () => {
+    const emptyMockFile: Express.Multer.File = {
+      buffer: Buffer.from(''),
+    } as Express.Multer.File;
+
+    await expect(sut.execute(emptyMockFile)).rejects.toThrow(
+      'No parsed data found in file',
+    );
+  });
 });
