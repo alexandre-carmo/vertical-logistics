@@ -7,7 +7,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { DataProcessUseCase } from './use-cases/data-process';
+import { DataProcessUseCase } from '@/use-cases/data-process';
 
 @Controller('data')
 export class DataController {

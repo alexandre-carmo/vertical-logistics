@@ -6,4 +6,5 @@ export abstract class UserRepository {
   abstract findUserDetails(
     externalUserId: number,
   ): Promise<UserDetailsDto | null>;
+  abstract findAllUsersWithOrders(page: number): Promise<UserDetailsDto[]>;
 }

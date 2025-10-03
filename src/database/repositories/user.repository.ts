@@ -53,4 +53,36 @@ export class PrismaUserRepository implements UserRepository {
       })),
     };
   }
+
+  async findAllUsersWithOrders(page: number): Promise<UserDetailsDto[]> {
+    const users = await this.prisma.user.findMany({
+      include: {
+        orders: {
+          include: {
+            products: true,
+          },
+        },
+      },
+      skip: (page - 1) * 25,
+      take: 25,
+    });
+
+    if (!users.length) return [];
+
+    return users.map((user) => ({
+      id: user.id,
+      externalUserId: user.externalUserId,
+      name: user.name,
+      orders: user.orders.map((order) => ({
+        id: order.id,
+        externalOrderId: order.externalOrderId,
+        date: order.date,
+        products: order.products.map((product) => ({
+          id: product.id,
+          externalProductId: product.externalProductId,
+          value: product.value,
+        })),
+      })),
+    }));
+  }
 }
