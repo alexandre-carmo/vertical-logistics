@@ -26,13 +26,13 @@ src/
 ├── controllers/          # Controladores REST
 │   ├── data.controller.ts
 │   └── user.controller.ts
-├── use-cases/           # Casos de uso (lógica de negócio)
-│   ├── data-process.ts
-│   ├── data-parse.ts
-│   ├── data-normalize.ts
-│   ├── data-store.ts
-│   ├── create-user-with-orders.ts
-│   ├── update-user-with-orders.ts
+├── use-cases/             # Casos de uso (lógica de negócio)
+│   ├── data-process.ts    
+│   ├── data-parse.ts      # Parse string para json da linha
+│   ├── data-normalize.ts  # Construção dos objetos 
+│   ├── data-store.ts      # (Facade) Fluxo para criação
+│   ├── create-user-with-orders.ts # Criação de objetos sem usuário
+│   ├── update-user-with-orders.ts # Criação de objetos com usuário
 │   └── fetch-orders-by-users.ts
 ├── repositories/        # Interfaces dos repositórios
 ├── database/           # Implementações dos repositórios
@@ -65,39 +65,17 @@ prisma/
 - `value`: Valor do produto (em centavos)
 - `externalProductId`: ID externo do produto
 
-## Configuração e Instalação
+## Configuração e Execução
 
-### Pré-requisitos
-- Node.js 18+
+### Configuração
+- Node.js 20
 - Docker e Docker Compose
-- PostgreSQL (via Docker)
-
-
-### Configurações
-```bash
-# Instalação de dependências
-npm install
-
-# Banco de dados local
-docker-compose up -d
-
-# Valores exemplificativos
-echo "DATABASE_URL=postgresql://postgres:docker@localhost:5432/vertical-logistics" > .env
-```
-
-### Execução de Migrations
-```bash
-npx prisma migrate dev
-```
+- PostgreSQL
+- Port: 3000
 
 ### Execução da aplicação
 ```bash
-# Desenvolvimento
-npm run start:dev
-
-# Produção
-npm run build
-npm run start:prod
+docker-compose up
 ```
 
 
@@ -173,6 +151,9 @@ Busca pedidos de usuários com filtros opcionais.
 
 ### Testes Unitários
 ```bash
+# Instalação de dependências
+npm install
+
 # Execução de testes unitários
 npm test
 
@@ -186,6 +167,8 @@ npm run test:e2e
 npm run test:cov
 
 ```
+
+![Execução testes Unitários](docs/images/test-unit.png)
 
 ## Performance
 
